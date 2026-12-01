@@ -1,8 +1,55 @@
-# Starting Generator
-evens = (n for n in [1, 2, 3, 4] if n % 2 == 0)
+# Task 1: Fibonacci Iterator 
+class Fibonacci:
+    def __init__(self, limit):
+        self.limit = limit
+        self.a = 0
+        self.b = 1
 
-# Task 1: Find the Sum
-print("First sum:", sum(evens))
+    def __iter__(self):
+        return self
 
-# Task 2: Predict Second Sum
-print("Second sum:", sum(evens))
+    def __next__(self):
+        if self.a >= self.limit:
+            raise StopIteration
+
+        current = self.a
+        self.a, self.b = self.b, self.a + self.b
+        return current
+
+
+print("Fibonacci numbers below 10:")
+
+for number in Fibonacci(10):
+    print(number)
+
+
+ # Task 2: Timer Decorator
+import time
+from functools import wraps
+
+
+def timer(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+
+        result = func(*args, **kwargs)
+
+        end = time.time()
+
+        print(f"Execution time: {end - start:.6f} seconds")
+
+        return result
+
+    return wrapper
+
+
+@timer
+def add_numbers():
+    return sum(range(1000000))
+
+
+result = add_numbers()
+
+print("Result:", result)
+print("Function name:", add_numbers.__name__)
